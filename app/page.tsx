@@ -2,11 +2,23 @@ import Debt, {DebtSchema} from "@/models/Debt";
 import dbConnect from "@/lib/db";
 import Link from "next/link";
 import DeleteButton from "@/components/DeleteButton";
-import '@/lib/cron'
-import mongoose from "mongoose";
+import '@/lib/cron';
+import { Payment } from "./manage/[id]/page";
 
 
-type DebtType = mongoose.InferSchemaType<typeof DebtSchema>;
+export interface DebtType {
+  id: number;
+  lender: string;
+  type: 'loan' | 'private lender';
+  interest: number;
+  amount: number;
+  dateBorrowed: Date;
+  paid?: number;
+  nextPaymentDate: Date;
+  payments?: Payment[];
+  createdAt?: Date;
+  updatedAt?: Date;
+}
 
 export default async function Home() {
 
