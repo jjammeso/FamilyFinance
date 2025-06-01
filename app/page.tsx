@@ -1,4 +1,4 @@
-import Debt, {DebtSchema} from "@/models/Debt";
+import Debt from "@/models/Debt";
 import dbConnect from "@/lib/db";
 import Link from "next/link";
 import DeleteButton from "@/components/DeleteButton";
