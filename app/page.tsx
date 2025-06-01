@@ -31,7 +31,7 @@ export default async function Home() {
       <h1 className="text-3xl font-semibold mb-6 text-center">Aum Dechen Family</h1>
       <div className="text-2xl font-bold text-center mb-4">
         <div className="inline-block p-4 rounded-xl border-4 border-violet-700">
-          Total :<span className="text-3xl"> ${totalDebt.toFixed(2)}</span>
+          Total :<span className="text-3xl"> {totalDebt.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
         </div>
       </div>
 
@@ -47,7 +47,7 @@ export default async function Home() {
                   <tbody>
                     <tr>
                       <td className="pr-4 font-semibold">Lender:</td>
-                      <td>{debt.lender}</td>
+                      <td className="text-2xl">{debt.lender}</td>
                     </tr>
                     <tr>
                       <td className="pr-4 font-semibold">Type:</td>
@@ -67,13 +67,13 @@ export default async function Home() {
                     </tr>
                     <tr>
                       <td className="pr-4 font-semibold">Amount:</td>
-                      <td>${debt.amount.toFixed(2)}</td>
+                      <td className="text-2xl">{debt.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
                     </tr>
                   </tbody>
                 </table>
                 <div className="flex md:flex-col gap-2">
                   <Link href={`/manage/${debt.id}`}>
-                    <button className="bg-purple-700 text-white px-4 py-2 rounded">
+                    <button className="bg-purple-700 text-white px-4 py-2 rounded cursor-pointer">
                       Manage
                     </button>
                   </Link>
@@ -85,7 +85,7 @@ export default async function Home() {
       </div>
       <div className="fixed bottom-8 right-8">
         <Link href="/add">
-          <button className="bg-indigo-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-lg">
+          <button className="bg-indigo-600 cursor-pointer text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-lg">
             +
           </button>
         </Link>
