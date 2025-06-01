@@ -14,7 +14,7 @@ export default function Login() {
             <h2 className="text-2xl font-semibold text-center text-gray-800">Login</h2>
 
             <div className="space-y-2">
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-950">
                     Password
                 </label>
                 <input

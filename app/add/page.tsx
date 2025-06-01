@@ -17,19 +17,19 @@ export default function AddDebtPage() {
   }
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900 rounded-xl shadow-md">
+    <div className="max-w-xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900  rounded-xl shadow-md">
       <h1 className="text-2xl font-semibold mb-6 text-center">Add a New Debt</h1>
 
       <form ref={formRef} onSubmit={submit} className="space-y-4 flex flex-col gap-3">
-        <input name="lender" required placeholder="Lender" className="input p-2 bg-gray-100" />
+        <input name="lender" required placeholder="Lender" className="input p-2 " />
         <select name="type" required className="input">
           <option value="">Select Type</option>
           <option value="loan">Loan</option>
           <option value="private lender">Private Lender</option>
         </select>
-        <input type="number" name="interest" required placeholder="Interest (%)" className="input p-2 bg-gray-100" />
-        <input type="number" name="amount" required placeholder="Amount" className="input p-2 bg-gray-100" />
-        <input type="date" name="dateBorrowed" required className="input p-2 bg-gray-100" />
+        <input type="number" name="interest" required placeholder="Interest (%)" className="input p-2 " />
+        <input type="number" name="amount" required placeholder="Amount" className="input p-2" />
+        <input type="date" name="dateBorrowed" required className="input p-2 " />
         <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded">
           Add Debt
         </button>
