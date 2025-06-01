@@ -3,8 +3,13 @@
 import dbConnect from '@/lib/db'; // your DB connection util
 import Debt from '@/models/Debt';
 import { revalidatePath } from 'next/cache';
-import Counter from '@/models/Counter';
 import { error } from 'console';
+
+type Payment = {
+    amount: Number;
+    description?: string;
+    date: Date;
+}
 
 // FormData expected from form submission or useTransition
 export async function createDebt(formData: FormData) {
@@ -20,17 +25,12 @@ export async function createDebt(formData: FormData) {
 
         // Calculate nextPaymentDate: first day of next month
         const today = new Date();
-        const nextPaymentDate = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+        const nextPaymentDate = new Date(today.getFullYear(), today.getMonth() + 1, dateBorrowed.getDate());
 
-        const counter = await Counter.findByIdAndUpdate(
-            { _id: 'debtId' },
-            { $inc: { seq: 1 } },
-            { upsert: true, new: true }
-        );
-        console.log("here is counter", counter);
+        const lastDebt = await Debt.findOne().sort({ id: -1 });
+        const id = lastDebt ? lastDebt.id + 1 : 1;
 
-        const id = counter.seq;
-
+        const payments: Payment[] = [];
 
         const newDebt = await Debt.create({
             id,
@@ -41,6 +41,7 @@ export async function createDebt(formData: FormData) {
             dateBorrowed,
             paid: 0,
             nextPaymentDate,
+            payments,
         });
 
         // Optional: Revalidate a route after insertion
@@ -59,16 +60,26 @@ export async function payDebt(formData: FormData) {
 
         const debtId = parseInt(formData.get('id') as string);
         const payAmount = parseFloat(formData.get('payAmount') as string);
+        const description = formData.get('description') as string; // Optional description
 
         if (!debtId || isNaN(payAmount) || payAmount <= 0) {
             console.log("No debtID or incorrect amount")
+            return;
         }
 
-        const debt = await Debt.findOne({id:debtId});
+        const debt = await Debt.findOne({ id: debtId });
 
         if (!debt) {
             console.log("No such debtId in database")
+            return;
         }
+
+        // Add a payment record to the payments array
+        debt.payments.push({
+            amount: payAmount,
+            description: description || 'Payment made',
+            date: new Date()
+        });
 
         // Deduct payment
         debt.amount -= payAmount;
@@ -81,7 +92,7 @@ export async function payDebt(formData: FormData) {
         }
 
         await debt.save();
-                console.log("debt successfully paid")
+        console.log("debt successfully paid")
 
 
         revalidatePath('/'); // Or wherever the debt list is
@@ -102,7 +113,7 @@ export async function borrowMore(formData: FormData) {
             throw "invalid id or amount";
         }
 
-        const debt = await Debt.findOne({id:id});
+        const debt = await Debt.findOne({ id: id });
         if (!debt) throw "no such debt in database";
 
         debt.amount += amount;
@@ -113,4 +124,21 @@ export async function borrowMore(formData: FormData) {
     } catch (error) {
         console.error('Borrow more error:', error);
     }
+}
+
+export async function deleteDebt(id: Number) {
+    try {
+        await dbConnect();
+        const result = await Debt.deleteOne({ id });
+
+        if (result.deletedCount > 0) {
+            console.log("Deleted successfully");
+        } else {
+            console.log("No debt found with the given ID");
+        }
+        revalidatePath('/');
+    } catch (error) {
+        console.error('Borrow more error:', error);
+    }
+
 }

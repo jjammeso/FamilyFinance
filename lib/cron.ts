@@ -5,7 +5,6 @@ import dbConnect from '@/lib/db';
 
 // This function will be triggered by the cron job
 const updateDebts = async () => {
-    console.log("cron job just ran");
   try {
     await dbConnect();
 
@@ -15,7 +14,8 @@ const updateDebts = async () => {
     for (const debt of debts) {
       const interestForTheMonth = debt.amount * (debt.interest / 100);
       debt.amount += interestForTheMonth;
-      debt.nextPaymentDate = new Date(new Date(debt.nextPaymentDate).setMonth(debt.nextPaymentDate.getMonth() + 1)); // Update to next month
+      
+      debt.nextPaymentDate = new Date(new Date(debt.nextPaymentDate).setMonth(new Date().getMonth() + 1)); // Update to next month
 
       await debt.save();
     }
@@ -27,6 +27,6 @@ const updateDebts = async () => {
 };
 
 // Schedule the cron job to run every day at midnight
-cron.schedule('0 0 * * *', updateDebts); // '0 0 * * *' means midnight every day
+cron.schedule('59 19 * * *', updateDebts); // '0 0 * * *' means midnight every day
 
 console.log('Cron job set up to update debts');

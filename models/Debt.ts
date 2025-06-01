@@ -1,5 +1,11 @@
 import mongoose, { Schema, model, models } from 'mongoose';
 
+const PaymentSchema = new Schema({
+    amount: { type: Number, required: true },
+    description: { type: String },
+    date: { type: Date, default: Date.now }
+}, { _id: false });
+
 const DebtSchema = new Schema({
     id: { type: Number, unique: true, required:true },
     lender: { type: String, required: true },
@@ -9,6 +15,7 @@ const DebtSchema = new Schema({
     dateBorrowed: { type: Date, required: true },
     paid: { type: Number, default: 0 },
     nextPaymentDate: { type: Date, required: true },
+    payments: {type:[PaymentSchema], default:[]}
 }, { timestamps: true });
 
 const Debt = models.Debt || model('Debt', DebtSchema);
