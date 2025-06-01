@@ -43,18 +43,35 @@ export default async function Home() {
               className="p-4 bg-gray-100 dark:bg-gray-800 rounded shadow-sm"
             >
               <div className="flex justify-between items-center flex-wrap gap-2">
-                <div>
-                  <p><strong>Lender:</strong> {debt.lender}</p>
-                  <p><strong>Type:</strong> {debt.type}</p>
-                  <p><strong>Interest:</strong> {debt.interest}%</p>
-                  <p><strong>Amount:</strong> ${debt.amount.toFixed(2)}</p>
-                  <p><strong>Date:</strong> {debt.dateBorrowed.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}</p>
-                </div>
-                <div className="flex flex-col gap-2">
+                <table className="table-auto border-collapse">
+                  <tbody>
+                    <tr>
+                      <td className="pr-4 font-semibold">Lender:</td>
+                      <td>{debt.lender}</td>
+                    </tr>
+                    <tr>
+                      <td className="pr-4 font-semibold">Type:</td>
+                      <td>{debt.type}</td>
+                    </tr>
+                    <tr>
+                      <td className="pr-4 font-semibold">Interest:</td>
+                      <td>{debt.interest}%</td>
+                    </tr>
+                    <tr>
+                      <td className="pr-4 font-semibold">Date:</td>
+                      <td>{debt.dateBorrowed.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                      })}</td>
+                    </tr>
+                    <tr>
+                      <td className="pr-4 font-semibold">Amount:</td>
+                      <td>${debt.amount.toFixed(2)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div className="flex md:flex-col gap-2">
                   <Link href={`/manage/${debt.id}`}>
                     <button className="bg-purple-700 text-white px-4 py-2 rounded">
                       Manage
