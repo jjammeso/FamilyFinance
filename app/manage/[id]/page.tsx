@@ -2,11 +2,12 @@ import dbConnect from "@/lib/db";
 import Debt from "@/models/Debt";
 import Manage from "@/components/Manage";
 
-interface Params {
-  params: {
-    id: string;
-  };
+export interface Payment {
+    amount: number;
+    description?: string;
+    date: Date;
 }
+
 
 export default async function DebtDetail({
   params,
@@ -45,7 +46,7 @@ export default async function DebtDetail({
 
         {/* Payment Rows */}
         {
-          debt.payments.map((pay: any, index: number) => (
+          debt.payments.map((pay: Payment, index: number) => (
             <div key={index} className="grid grid-cols-3 border-b py-2">
               <p>${pay.amount.toFixed(2)}</p>
               <p>{pay.description}</p>

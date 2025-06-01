@@ -27,6 +27,6 @@ const updateDebts = async () => {
 };
 
 // Schedule the cron job to run every day at midnight
-cron.schedule('59 19 * * *', updateDebts); // '0 0 * * *' means midnight every day
+cron.schedule('0 0 * * *', updateDebts); // '0 0 * * *' means midnight every day
 
 console.log('Cron job set up to update debts');

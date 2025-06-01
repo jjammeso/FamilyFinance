@@ -6,7 +6,7 @@ const PaymentSchema = new Schema({
     date: { type: Date, default: Date.now }
 }, { _id: false });
 
-const DebtSchema = new Schema({
+export const DebtSchema = new Schema({
     id: { type: Number, unique: true, required:true },
     lender: { type: String, required: true },
     type: { type: String, enum: ['loan', 'private lender'], required: true },

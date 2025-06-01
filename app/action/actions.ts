@@ -3,16 +3,20 @@
 import dbConnect from '@/lib/db'; // your DB connection util
 import Debt from '@/models/Debt';
 import { revalidatePath } from 'next/cache';
-import { error } from 'console';
+import { verifySession } from '@/lib/dal'
 
 type Payment = {
-    amount: Number;
+    amount: number;
     description?: string;
     date: Date;
 }
 
 // FormData expected from form submission or useTransition
 export async function createDebt(formData: FormData) {
+
+    const session = await verifySession()
+    if (!session) return null
+
     console.log(formData);
     try {
         await dbConnect();
@@ -32,7 +36,7 @@ export async function createDebt(formData: FormData) {
 
         const payments: Payment[] = [];
 
-        const newDebt = await Debt.create({
+        await Debt.create({
             id,
             lender,
             type,
@@ -55,6 +59,8 @@ export async function createDebt(formData: FormData) {
 }
 
 export async function payDebt(formData: FormData) {
+    const session = await verifySession()
+    if (!session) return null
     try {
         await dbConnect();
 
@@ -103,6 +109,8 @@ export async function payDebt(formData: FormData) {
 }
 
 export async function borrowMore(formData: FormData) {
+    const session = await verifySession()
+    if (!session) return null
     try {
         await dbConnect();
 
@@ -126,7 +134,9 @@ export async function borrowMore(formData: FormData) {
     }
 }
 
-export async function deleteDebt(id: Number) {
+export async function deleteDebt(id: number) {
+    const session = await verifySession()
+    if (!session) return null
     try {
         await dbConnect();
         const result = await Debt.deleteOne({ id });
