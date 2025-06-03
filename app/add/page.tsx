@@ -17,12 +17,12 @@ export default function AddDebtPage() {
   }
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900  rounded-xl shadow-md">
+    <div className="max-w-xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900 rounded-xl shadow-md">
       <h1 className="text-2xl font-semibold mb-6 text-center">Add a New Debt</h1>
 
       <form ref={formRef} onSubmit={submit} className="space-y-4 flex flex-col gap-3">
         <input name="lender" required placeholder="Lender" className="input p-2 border-1 rounded-md" />
-        <select name="type" required className="input p-2 bg-gray-100 rounded-md">
+        <select name="type" required className="input p-2 rounded-md border-1">
           <option value="">Select Type</option>
           <option value="loan">Loan</option>
           <option value="private lender">Private Lender</option>

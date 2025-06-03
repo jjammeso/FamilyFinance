@@ -3,13 +3,13 @@ import { decrypt } from '@/lib/session'
 import { cookies } from 'next/headers'
  
 // 1. Specify protected and public routes
-const protectedRoutes = ['/add', '/', '/manage']
-const publicRoutes = ['/login']
+const protectedRoutes = ['/add', '/manage/*', '/manage']
+const publicRoutes = ['/', '/login']
  
 export default async function middleware(req: NextRequest) {
   // 2. Check if the current route is protected or public
   const path = req.nextUrl.pathname
-  const isProtectedRoute = protectedRoutes.includes(path)
+  const isProtectedRoute = protectedRoutes.includes(path) ||  path.startsWith('/add') || path.startsWith('/manage');
   const isPublicRoute = publicRoutes.includes(path)
  
   // 3. Decrypt the session from the cookie

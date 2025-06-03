@@ -1,7 +1,6 @@
 import Debt from "@/models/Debt";
 import dbConnect from "@/lib/db";
 import Link from "next/link";
-import DeleteButton from "@/components/DeleteButton";
 import '@/lib/cron';
 import { Payment } from "./manage/[id]/page";
 
@@ -77,7 +76,6 @@ export default async function Home() {
                       Manage
                     </button>
                   </Link>
-                  <DeleteButton id={debt.id} />
                 </div>
               </div>
             </div>

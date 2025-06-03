@@ -1,11 +1,12 @@
 import dbConnect from "@/lib/db";
 import Debt from "@/models/Debt";
 import Manage from "@/components/Manage";
+import DeleteButton from "@/components/DeleteButton";
 
 export interface Payment {
-    amount: number;
-    description?: string;
-    date: Date;
+  amount: number;
+  description?: string;
+  date: Date;
 }
 
 
@@ -26,11 +27,18 @@ export default async function DebtDetail({
     <div className="max-w-2xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900 rounded-xl shadow-md space-y-6">
       <h1 className="text-3xl font-bold text-center mb-6">Debt Detail</h1>
 
-      <div className="space-y-2 text-base dark:text-gray-100">
-        <p><strong>Lender:</strong> {debt.lender}</p>
-        <p><strong>Type:</strong> {debt.type}</p>
-        <p><strong>Interest:</strong> {debt.interest}%</p>
-        <p><strong>Amount:</strong> ${debt.amount.toFixed(2)}</p>
+      <div className="space-y-2 text-xl dark:text-gray-100 flex flex-column justify-between items-center">
+        <div>
+          <p className="flex"><strong className="w-28">Lender:</strong> {debt.lender}</p>
+          <p className="flex"><strong className="w-28">Type:</strong> {debt.type}</p>
+          <p className="flex"><strong className="w-28">Interest:</strong> {debt.interest}%</p>
+          <p className="flex"><strong className="w-28">Amount:</strong> ${debt.amount.toFixed(2)}</p>
+        </div>
+        <div>
+          <DeleteButton id={debt.id} />
+        </div>
+
+
       </div>
 
       <Manage id={debt.id.toString()} />
@@ -58,6 +66,7 @@ export default async function DebtDetail({
             </div>
           ))
         }
+
       </div>
     </div>
   );
