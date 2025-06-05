@@ -10,7 +10,7 @@ export default function DeleteButton({ id }: { id: number }) {
           await deleteDebt(id);
         }
       }}
-      className="bg-red-600 text-white px-4 py-2 rounded"
+      className="bg-red-600 text-white px-4 py-2 rounded cursor-pointer"
     >
       Delete
     </button>

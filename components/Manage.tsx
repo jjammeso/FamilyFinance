@@ -60,7 +60,7 @@ export default function Manage({ id }: DebtManagerProps) {
 
           <button
             type="submit"
-            className="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition"
+            className="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition cursor-pointer"
           >
             Pay
           </button>
@@ -84,7 +84,7 @@ export default function Manage({ id }: DebtManagerProps) {
 
           <button
             type="submit"
-            className="bg-blue-600 h-10 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+            className="bg-blue-600 h-10 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition cursor-pointer"
           >
             Borrow
           </button>
