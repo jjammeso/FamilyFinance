@@ -124,7 +124,15 @@ export async function borrowMore(formData: FormData) {
         const debt = await Debt.findOne({ id: id });
         if (!debt) throw "no such debt in database";
 
+         debt.payments.push({
+            amount: -amount,
+            description: 'Borrowed',
+            date: new Date()
+        });
+
         debt.amount += amount;
+        debt.paid -= amount;
+
         await debt.save();
         console.log("money successfully borrowed")
 
