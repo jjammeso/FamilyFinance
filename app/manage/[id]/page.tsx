@@ -32,7 +32,7 @@ export default async function DebtDetail({
           <p className="flex"><strong className="w-28">Lender:</strong> {debt.lender}</p>
           <p className="flex"><strong className="w-28">Type:</strong> {debt.type}</p>
           <p className="flex"><strong className="w-28">Interest:</strong> {debt.interest}%</p>
-          <p className="flex"><strong className="w-28">Amount:</strong> ${debt.amount.toFixed(2)}</p>
+          <p className="flex"><strong className="w-28">Amount:</strong> {debt.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</p>
         </div>
         <div>
           <DeleteButton id={debt.id} />
@@ -54,7 +54,7 @@ export default async function DebtDetail({
         {
           debt.payments.map((pay: Payment, index: number) => (
             <div key={index} className="grid grid-cols-3 border-b py-2">
-              <p>${pay.amount.toFixed(2)}</p>
+              <p className="text-lg">{pay.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</p>
               <p>{pay.description}</p>
               <p>{pay.date.toLocaleDateString('en-US', {
                 year: 'numeric',
