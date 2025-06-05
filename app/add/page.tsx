@@ -29,6 +29,7 @@ export default function AddDebtPage() {
         </select>
         <input type="number" name="interest" required placeholder="Interest (%)" className="input p-2 border-1 rounded-md" />
         <input type="number" name="amount" required placeholder="Amount" className="input p-2 border-1 rounded-md" />
+        <label className="block text-xl m-0 font-medium text-gray-700">Enter Date below</label>
         <input type="date" name="dateBorrowed" required className="input p-2 border-1 rounded-md text-black dark:text-white" />
         <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded">
           Add Debt
