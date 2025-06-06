@@ -17,7 +17,7 @@ const Navbar: React.FC = () => {
   return (
     <nav className="bg-indigo-600 text-white p-4 shadow-md">
       <div className="mx-auto sm:px-8 md:px-14 flex items-center justify-between gap-4">
-        <Link href="/" className="hover:text-indigo-300 ">
+        <Link href="/" className="hover:text-indigo-300 text-lg">
           Home
         </Link>
         <button
