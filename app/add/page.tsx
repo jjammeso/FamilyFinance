@@ -27,7 +27,7 @@ export default function AddDebtPage() {
           <option value="loan">Loan</option>
           <option value="private lender">Private Lender</option>
         </select>
-        <input type="number" name="interest" required placeholder="Interest (%)" className="input p-2 border-1 rounded-md" />
+        <input type="number" name="interest" step="0.01" required placeholder="Interest (%)" className="input p-2 border-1 rounded-md" />
         <input type="number" name="amount" required placeholder="Amount" className="input p-2 border-1 rounded-md" />
         <label className="block text-xl m-0 font-medium text-gray-700">Enter Date below</label>
         <input type="date" name="dateBorrowed" required className="input p-2 border-1 rounded-md text-black dark:text-white" />
