@@ -66,7 +66,7 @@ export default async function Home() {
                     </tr>
                     <tr>
                       <td className="pr-4 font-semibold">Amount:</td>
-                      <td className="text-2xl">{debt.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
+                      {debt.amount == 0?(<td className="text-2xl text-green-600">All Paid</td>):(<td className="text-2xl">{debt.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>)}         
                     </tr>
                   </tbody>
                 </table>
