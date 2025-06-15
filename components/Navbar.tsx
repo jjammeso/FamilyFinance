@@ -20,6 +20,9 @@ const Navbar: React.FC = () => {
         <Link href="/" className="hover:text-indigo-300 text-lg">
           Home
         </Link>
+         <Link href="/payments" className="hover:text-indigo-300 text-lg">
+          Payments
+        </Link>
         <button
           onClick={handleLogout}
           disabled={isPending}

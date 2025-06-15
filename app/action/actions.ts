@@ -11,6 +11,25 @@ type Payment = {
     date: Date;
 }
 
+type LenderPayments = {
+  lender: string;
+  payment: Payment;
+};
+
+export type debt = {
+  id: number;
+  lender: string;
+  type: 'loan' | 'private lender';
+  interest: number;
+  amount: number;
+  dateBorrowed: Date;
+  paid: number;
+  nextPaymentDate: Date;
+  payments: Payment[];
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
 // FormData expected from form submission or useTransition
 export async function createDebt(formData: FormData) {
 
@@ -124,7 +143,7 @@ export async function borrowMore(formData: FormData) {
         const debt = await Debt.findOne({ id: id });
         if (!debt) throw "no such debt in database";
 
-         debt.payments.push({
+        debt.payments.push({
             amount: -amount,
             description: 'Borrowed',
             date: new Date()
@@ -160,3 +179,17 @@ export async function deleteDebt(id: number) {
     }
 
 }
+
+export async function getAllPayments() {
+    await dbConnect();
+    const debts = await Debt.find();
+    const payments:LenderPayments[] = [];
+    
+    debts.forEach((debt:debt) => {
+        for( const p of debt.payments){
+            payments.push({lender: debt.lender, payment:p})
+        }
+    });
+    return payments;
+}
+
