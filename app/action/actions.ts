@@ -121,7 +121,7 @@ export async function payDebt(formData: FormData) {
 
 
         revalidatePath('/'); // Or wherever the debt list is
-        revalidatePath('/');
+        revalidatePath('/payments');
     } catch (err) {
         console.error('Error paying debt:', err);
     }
