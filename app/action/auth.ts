@@ -19,7 +19,6 @@ export async function login(state: FormState, formData: FormData) {
     }
 
     const { password } = validatedFields.data;
-    console.log('password', password);
 
 
     if (password == process.env.PASSWORD) {
