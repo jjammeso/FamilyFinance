@@ -156,6 +156,7 @@ export async function borrowMore(formData: FormData) {
         console.log("money successfully borrowed")
 
         revalidatePath('/');
+        revalidatePath('payments');
     } catch (error) {
         console.error('Borrow more error:', error);
     }
@@ -174,6 +175,7 @@ export async function deleteDebt(id: number) {
             console.log("No debt found with the given ID");
         }
         revalidatePath('/');
+        revalidatePath('/payments');
     } catch (error) {
         console.error('Borrow more error:', error);
     }
