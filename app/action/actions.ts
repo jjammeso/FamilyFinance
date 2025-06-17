@@ -2,6 +2,7 @@
 
 import dbConnect from '@/lib/db'; // your DB connection util
 import Debt from '@/models/Debt';
+import MonthlyTotal from '@/models/Counter';
 import { revalidatePath } from 'next/cache';
 import { verifySession } from '@/lib/dal'
 
@@ -195,3 +196,13 @@ export async function getAllPayments() {
     return payments;
 }
 
+export async function getMonthlytotal(){
+    try {
+        await dbConnect();
+        const data = await MonthlyTotal.find({}, {date:1, amount:1, _id:0}).sort({date:1}).lean();
+        return data;
+    } catch (error) {
+        console.log("failed to get monthly total", error);
+        return [];
+    }
+}

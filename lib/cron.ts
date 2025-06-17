@@ -1,6 +1,7 @@
 // lib/cron.ts
 import cron from 'node-cron';
 import Debt from '@/models/Debt';
+import MonthlyTotal from '@/models/Counter';
 import dbConnect from '@/lib/db';
 
 // This function will be triggered by the cron job
@@ -14,7 +15,7 @@ const updateDebts = async () => {
     for (const debt of debts) {
       const interestForTheMonth = debt.amount * (debt.interest / 100);
       debt.amount += interestForTheMonth;
-      
+
       debt.nextPaymentDate = new Date(new Date(debt.nextPaymentDate).setMonth(new Date().getMonth() + 1)); // Update to next month
 
       await debt.save();
@@ -26,7 +27,22 @@ const updateDebts = async () => {
   }
 };
 
+const addMonthlyTotal = async () => {
+  try {
+    await dbConnect();
+    const debts = await Debt.find();
+    const totalDebt = debts.reduce((acc, debt) => acc + debt.amount, 0);
+
+    await MonthlyTotal.create({date:Date.now(), amount:totalDebt})
+        console.log('Monthly total saved successfully for' + Date.now());
+  } catch (error) {
+    console.error('Error saving monthly total:', error);
+  }
+}
+
 // Schedule the cron job to run every day at midnight
 cron.schedule('0 0 * * *', updateDebts); // '0 0 * * *' means midnight every day
 
 console.log('Cron job set up to update debts');
+
+addMonthlyTotal();

@@ -6,7 +6,7 @@ import { useTransition } from 'react'
 
 const Navbar: React.FC = () => {
   const [isPending, startTransition] = useTransition()
-  
+
 
   const handleLogout = () => {
     startTransition(() => {
@@ -20,8 +20,11 @@ const Navbar: React.FC = () => {
         <Link href="/" className="hover:text-indigo-300 text-lg">
           Home
         </Link>
-         <Link href="/payments" className="hover:text-indigo-300 text-lg">
+        <Link href="/payments" className="hover:text-indigo-300 text-lg">
           Payments
+        </Link>
+        <Link href="/chart" className="hover:text-indigo-300 text-lg">
+          Chart
         </Link>
         <button
           onClick={handleLogout}
