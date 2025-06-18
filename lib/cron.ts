@@ -3,6 +3,7 @@ import cron from 'node-cron';
 import Debt from '@/models/Debt';
 import MonthlyTotal from '@/models/Counter';
 import dbConnect from '@/lib/db';
+import { revalidatePath } from 'next/cache';
 
 // This function will be triggered by the cron job
 const updateDebts = async () => {
@@ -33,8 +34,9 @@ const addMonthlyTotal = async () => {
     const debts = await Debt.find();
     const totalDebt = debts.reduce((acc, debt) => acc + debt.amount, 0);
 
-    await MonthlyTotal.create({date:Date.now(), amount:totalDebt})
-        console.log('Monthly total saved successfully for' + Date.now());
+    await MonthlyTotal.create({ date: Date.now(), amount: totalDebt })
+    console.log('Monthly total saved successfully for' + Date.now());
+    revalidatePath('/chart');
   } catch (error) {
     console.error('Error saving monthly total:', error);
   }
