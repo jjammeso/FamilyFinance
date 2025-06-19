@@ -35,7 +35,7 @@ interface MonthlyChartProps {
 export default function MonthlyChart({ data, options }: MonthlyChartProps) {
     return (
         <div className='md:px-15'>
-            <Line data={data} options={options} />;
+            <Line data={data} options={options} />
         </div>
     )
 
