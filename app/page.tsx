@@ -1,7 +1,6 @@
 import Debt from "@/models/Debt";
 import dbConnect from "@/lib/db";
 import Link from "next/link";
-import '@/lib/cron';
 import { Payment } from "./manage/[id]/page";
 
 
