@@ -4,7 +4,16 @@ import Debt from '@/models/Debt';
 import MonthlyTotal from '@/models/Counter';
 import { revalidatePath } from 'next/cache';
 
-export async function GET() {
+const CRON_SECRET = process.env.SESSION_SECRET;
+
+export async function GET(req:Request) {
+  const { searchParams } = new URL(req.url);
+  const token = searchParams.get('token');
+
+  if (token !== CRON_SECRET) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     await dbConnect();
     const debts = await Debt.find();

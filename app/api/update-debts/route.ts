@@ -1,8 +1,21 @@
+export const dynamic = 'force-dynamic';
+
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Debt from '@/models/Debt';
+import { revalidatePath } from 'next/cache';
 
-export async function GET() {
+const CRON_SECRET = process.env.SESSION_SECRET;
+
+export async function GET(req:Request) {
+
+    const { searchParams } = new URL(req.url);
+      const token = searchParams.get('token');
+    
+      if (token !== CRON_SECRET) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+      
   try {
     await dbConnect();
 
@@ -18,6 +31,7 @@ export async function GET() {
       );
 
       await debt.save();
+      revalidatePath('/');
     }
 
     console.log(`Updated debts at ${new Date().toISOString()}`);
