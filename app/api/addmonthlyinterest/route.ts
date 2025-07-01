@@ -1,16 +1,14 @@
+export const dynamic = 'force-dynamic';
+
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Debt from '@/models/Debt';
 import MonthlyTotal from '@/models/Counter';
 import { revalidatePath } from 'next/cache';
 
-const CRON_SECRET = process.env.SESSION_SECRET;
+export async function GET(req: Request) {
 
-export async function GET(req:Request) {
-  const { searchParams } = new URL(req.url);
-  const token = searchParams.get('token');
-
-  if (token !== CRON_SECRET) {
+  if (req.headers.get('Authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

@@ -1,0 +1,12 @@
+{
+    "crons": [
+        {
+            "path": "/api/addmonthlyinterest",
+            "schedule": "0 0 1 * *"
+        },
+        {
+            "path": "/api/update-debts",
+            "schedule": "0 0 * * *"
+        }
+    ]
+}
