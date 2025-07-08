@@ -4,6 +4,12 @@ import { getAllPayments } from '../action/actions'
 export default async function Edit() {
   const payments = await getAllPayments()
 
+  payments.sort((a, b) => {
+    if (a.payment.date > b.payment.date) return -1;
+    if (a.payment.date < b.payment.date) return 1;
+    return 0;
+  })
+
   return (
     <div className="p-4 md:px-30">
       <h2 className="text-2xl font-semibold mb-4">Payments</h2>
