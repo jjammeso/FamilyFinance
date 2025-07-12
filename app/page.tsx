@@ -20,7 +20,7 @@ export interface DebtType {
 
 export default function Home() {
   const [debts, setDebts] = useState<DebtType[]>([])
-  const [sortCriteria, setSortCriteria] = useState<string>("amount");
+  const [sortCriteria, setSortCriteria] = useState<string>("interest");
 
   // client component
   useEffect(() => {
