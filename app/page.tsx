@@ -1,7 +1,7 @@
-import Debt from "@/models/Debt";
-import dbConnect from "@/lib/db";
+'use client'
 import Link from "next/link";
 import { Payment } from "./manage/[id]/page";
+import { useEffect, useState } from "react";
 
 
 export interface DebtType {
@@ -18,11 +18,36 @@ export interface DebtType {
   updatedAt?: Date;
 }
 
-export default async function Home() {
+export default function Home() {
+  const [debts, setDebts] = useState<DebtType[]>([])
+  const [sortCriteria, setSortCriteria] = useState<string>("amount");
 
-  await dbConnect();
-  const debts = await Debt.find();
-  const totalDebt = debts.reduce((acc, debt) => acc + debt.amount, 0);
+  // client component
+  useEffect(() => {
+    fetch('/api/debts')
+      .then(res => res.json())
+      .then(setDebts);
+  }, []);
+
+  const handleSortChange = (criteria: string) => {
+    setSortCriteria(criteria);
+  };
+
+  const sortedDebts = [...debts].sort((a, b) => {
+    if (sortCriteria === "amount") {
+      return b.amount - a.amount;
+    } else if (sortCriteria === "dateBorrowed") {
+      return new Date(a.dateBorrowed).getTime() - new Date(b.dateBorrowed).getTime();
+    } else if (sortCriteria === "interest") {
+      return b.interest - a.interest;
+    }
+    return 0; // Default to no sorting
+  });
+
+  let totalDebt: number = 0;
+  if (debts.length > 0) {
+    totalDebt = debts.reduce((acc, debt) => acc + debt.amount, 0);
+  }
 
   return (
     <div className="max-w-5xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900 rounded-xl shadow-md">
@@ -33,9 +58,24 @@ export default async function Home() {
         </div>
       </div>
 
+      {/* Dropdown for sorting */}
+      <div className="flex justify-center mb-4">
+        <label htmlFor="sorter" className="mr-2">Sort By:</label>
+        <select
+          id="sorter"
+          className="bg-gray-200 dark:bg-gray-800 text-black dark:text-white text-center p-2 px-1 rounded"
+          onChange={(e) => handleSortChange(e.target.value)}
+          value={sortCriteria}
+        >
+          <option value="amount">Amount</option>
+          <option value="dateBorrowed">Date Borrowed</option>
+          <option value="interest">Interest</option>
+        </select>
+      </div>
+
       <div className="space-y-6">
         {
-          debts.map((debt: DebtType, index) => (
+          sortedDebts.map((debt: DebtType, index) => (
             <div
               key={index}
               className="p-4 bg-gray-100 dark:bg-gray-800 rounded shadow-sm"
@@ -57,7 +97,7 @@ export default async function Home() {
                     </tr>
                     <tr>
                       <td className="pr-4 font-semibold">Date:</td>
-                      <td>{debt.dateBorrowed.toLocaleDateString('en-US', {
+                      <td>{new Date(debt.dateBorrowed).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric',
@@ -65,7 +105,7 @@ export default async function Home() {
                     </tr>
                     <tr>
                       <td className="pr-4 font-semibold">Amount:</td>
-                      {debt.amount == 0?(<td className="text-2xl text-green-600">All Paid</td>):(<td className="text-2xl">{debt.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>)}         
+                      {debt.amount == 0 ? (<td className="text-2xl text-green-600">All Paid</td>) : (<td className="text-2xl">{debt.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>)}
                     </tr>
                   </tbody>
                 </table>
