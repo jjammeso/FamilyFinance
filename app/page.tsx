@@ -49,6 +49,12 @@ export default function Home() {
     totalDebt = debts.reduce((acc, debt) => acc + debt.amount, 0);
   }
 
+  if(sortedDebts.length < 1){
+    return (
+      <div>Loading...</div>
+    )
+  }
+
   return (
     <div className="max-w-5xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900 rounded-xl shadow-md">
       <h1 className="text-3xl font-semibold mb-6 text-center">Aum Dechen Family</h1>
