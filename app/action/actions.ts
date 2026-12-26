@@ -10,6 +10,7 @@ type Payment = {
     amount: number;
     description?: string;
     date: Date;
+    type: 'repayment' | 'borrowing';
 }
 
 type LenderPayments = {
@@ -78,6 +79,30 @@ export async function createDebt(formData: FormData) {
     }
 }
 
+export async function updateAnnualInterestRate(id: number, annualRate: number) {
+    const session = await verifySession()
+    if (!session) return false
+
+    if (!Number.isInteger(id) || id <= 0 || !Number.isFinite(annualRate) || annualRate < 0) {
+        return false
+    }
+
+    try {
+        await dbConnect()
+        const debt = await Debt.findOne({ id })
+        if (!debt) return false
+
+        debt.interest = annualRate
+        await debt.save()
+        revalidatePath('/')
+        revalidatePath(`/manage/${id}`)
+        return true
+    } catch (error) {
+        console.error('Failed to update annual interest rate:', error)
+        return false
+    }
+}
+
 export async function payDebt(formData: FormData) {
     const session = await verifySession()
     if (!session) return null
@@ -104,7 +129,8 @@ export async function payDebt(formData: FormData) {
         debt.payments.push({
             amount: payAmount,
             description: description || 'Payment made',
-            date: new Date()
+            date: new Date(),
+            type: 'repayment',
         });
 
         // Deduct payment
@@ -147,7 +173,8 @@ export async function borrowMore(formData: FormData) {
         debt.payments.push({
             amount: -amount,
             description: 'Borrowed',
-            date: new Date()
+            date: new Date(),
+            type: 'borrowing',
         });
 
         debt.amount += amount;

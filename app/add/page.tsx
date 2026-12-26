@@ -27,7 +27,11 @@ export default function AddDebtPage() {
           <option value="loan">Loan</option>
           <option value="private lender">Private Lender</option>
         </select>
-        <input type="number" name="interest" step="0.01" required placeholder="Interest (%)" className="input p-2 border-1 rounded-md" />
+        <div>
+          <label htmlFor="annual-interest" className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200">Annual interest rate (%)</label>
+          <input id="annual-interest" type="number" name="interest" step="0.01" required placeholder="e.g. 12" className="input w-full p-2 border-1 rounded-md" />
+          <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">Interest is added monthly at one twelfth of this rate.</p>
+        </div>
         <input type="number" name="amount" required placeholder="Amount" className="input p-2 border-1 rounded-md" />
         <label className="block text-xl m-0 font-medium text-gray-700">Enter Date below</label>
         <input type="date" name="dateBorrowed" required className="input p-2 border-1 rounded-md text-black dark:text-white" />

@@ -3,7 +3,15 @@ import mongoose, { Schema, model, models } from 'mongoose';
 const PaymentSchema = new Schema({
     amount: { type: Number, required: true },
     description: { type: String },
-    date: { type: Date, default: Date.now }
+    date: { type: Date, default: Date.now },
+    type: {
+        type: String,
+        enum: ['repayment', 'borrowing'],
+        required: true,
+        default: function (this: { amount?: number }) {
+            return this.amount !== undefined && this.amount < 0 ? 'borrowing' : 'repayment';
+        },
+    },
 }, { _id: false });
 
 export const DebtSchema = new Schema({

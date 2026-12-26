@@ -17,7 +17,9 @@ export async function GET(req:Request) {
     const debts = await Debt.find({ nextPaymentDate: { $lte: new Date() } });
 
     for (const debt of debts) {
-      const interestForTheMonth = debt.amount * (debt.interest / 100);
+      const annualRate = debt.interest / 100;
+      const monthlyRate = annualRate / 12;
+      const interestForTheMonth = debt.amount * monthlyRate;
       debt.amount += interestForTheMonth;
 
       // Move to next month's same day
