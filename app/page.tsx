@@ -64,6 +64,12 @@ export default function Home() {
 
   const totalDebt = debts.reduce((acc, debt) => acc + debt.amount, 0);
 
+  if(sortedDebts.length < 1){
+    return (
+      <div>Loading...</div>
+    )
+  }
+
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
       <header className="mb-7 flex flex-col gap-5 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
